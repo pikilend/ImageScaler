@@ -44,12 +44,34 @@ class Program
             Environment.Exit(0);
         }
 
+        Console.Write(
+            "Enter Interpolation Mode: \n" +
+            "Nearest,\n" +
+            "Bilinear, \n" +
+            "Bicubic \n" +
+            "Type in one of the listed options: ");
+        string interpolation_mode_selection = Console.ReadLine();
+        InterpolationMode interpolation_mode = InterpolationMode.Default;
+        switch (interpolation_mode_selection)
+        {
+            case "Nearest":
+                interpolation_mode = InterpolationMode.NearestNeighbor; break;
+            case "Bicubic":
+                interpolation_mode = InterpolationMode.HighQualityBicubic; break;
+            case "Bilinear":
+                interpolation_mode = InterpolationMode.HighQualityBilinear; break;
+            default:
+                Console.Write("The interpolation mode must be one of the listed options.");
+                Environment.Exit(0);
+                break;
+        }
+
         Directory.CreateDirectory($"{folderFilePath}\\output");
 
         foreach (string image in images) 
         {
             Bitmap input = (Bitmap)Image.FromFile(image);
-            Bitmap output = ScaleImage(input, scaleFactor, InterpolationMode.NearestNeighbor);
+            Bitmap output = ScaleImage(input, scaleFactor, interpolation_mode);
 
             string imageFilename = image.Substring(image.LastIndexOf("\\") + 1);
             string newFilepath = $"{folderFilePath}\\output\\{imageFilename}";
